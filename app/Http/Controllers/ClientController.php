@@ -18,13 +18,13 @@ class ClientController extends Controller
         return view('clients.create');
     }
 
-
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:clients',
-            'phone' => 'nullable|string|max:20',
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'nom' => 'required|string|max:150',
+            'telephone' => 'nullable|string|max:20',
+            'date_naissance' => 'nullable|date',
         ]);
 
         $client = Client::create($validated);
@@ -45,9 +45,10 @@ class ClientController extends Controller
     public function update(Request $request, Client $client)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:clients,email,' . $client->id,
-            'phone' => 'nullable|string|max:20',
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'nom' => 'required|string|max:150',
+            'telephone' => 'nullable|string|max:20',
+            'date_naissance' => 'nullable|date',
         ]);
 
         $client->update($validated);

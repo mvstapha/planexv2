@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class TypeUserController extends Controller
 {
-    
     public function index()
     {
         $typeUsers = TypeUser::all();
@@ -22,7 +21,7 @@ class TypeUserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'nom' => 'required|string|max:50|unique:type_user,nom',
         ]);
 
         $typeUser = TypeUser::create($validated);
@@ -43,7 +42,7 @@ class TypeUserController extends Controller
     public function update(Request $request, TypeUser $typeUser)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'nom' => 'required|string|max:50|unique:type_user,nom,'.$typeUser->id,
         ]);
 
         $typeUser->update($validated);
@@ -51,7 +50,6 @@ class TypeUserController extends Controller
         return redirect()->route('type_users.index')->with('success', 'TypeUser updated successfully.');
     }
 
-    
     public function destroy(TypeUser $typeUser)
     {
         $typeUser->delete();

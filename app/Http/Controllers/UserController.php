@@ -21,9 +21,11 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'nom' => 'required|string|max:150',
+            'email' => 'required|string|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8',
+            'type_user_id' => 'required|integer|exists:type_user,id',
         ]);
 
         $user = User::create($validated);
@@ -44,18 +46,18 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
-            'password' => 'nullable|string|min:8|confirmed',
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'nom' => 'required|string|max:150',
+            'email' => 'required|string|email|max:255|unique:users,email,'.$user->id,
+            'password' => 'nullable|string|min:8',
+            'type_user_id' => 'required|integer|exists:type_user,id',
         ]);
 
-        $data = $request->only(['name', 'email']);
-
-        if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
+        if (empty($validated['password'])) {
+            unset($validated['password']);
         }
 
-        $user->update($data);
+        $user->update($validated);
 
         return redirect()->route('users.index')->with('success', 'User updated successfully.');
     }

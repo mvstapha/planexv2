@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 
 class RdvController extends Controller
 {
-
     public function index()
     {
         $rdvs = Rdv::all();
@@ -19,13 +18,17 @@ class RdvController extends Controller
         return view('rdvs.create');
     }
 
-
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'client_id' => 'required|integer|exists:clients,id',
+            'agent_ai_id' => 'nullable|integer|exists:agent_ai,id',
+            'user_id' => 'nullable|integer|exists:users,id',
             'date' => 'required|date',
-            'time' => 'required|date_format:H:i',
-            'user_id' => 'required|exists:users,id',
+            'heure_debut' => 'required|date_format:H:i',
+            'heure_fin' => 'required|date_format:H:i|after:heure_debut',
+            'statut' => 'required|in:en_attente,confirme,annule,termine',
         ]);
 
         $rdv = Rdv::create($validated);
@@ -38,7 +41,6 @@ class RdvController extends Controller
         return view('rdvs.show', compact('rdv'));
     }
 
-
     public function edit(Rdv $rdv)
     {
         return view('rdvs.edit', compact('rdv'));
@@ -47,9 +49,14 @@ class RdvController extends Controller
     public function update(Request $request, Rdv $rdv)
     {
         $validated = $request->validate([
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'client_id' => 'required|integer|exists:clients,id',
+            'agent_ai_id' => 'nullable|integer|exists:agent_ai,id',
+            'user_id' => 'nullable|integer|exists:users,id',
             'date' => 'required|date',
-            'time' => 'required|date_format:H:i',
-            'user_id' => 'required|exists:users,id',
+            'heure_debut' => 'required|date_format:H:i',
+            'heure_fin' => 'required|date_format:H:i|after:heure_debut',
+            'statut' => 'required|in:en_attente,confirme,annule,termine',
         ]);
 
         $rdv->update($validated);

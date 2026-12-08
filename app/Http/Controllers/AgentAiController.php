@@ -21,8 +21,12 @@ class AgentAiController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'nom' => 'required|string|max:100',
+            'voix' => 'nullable|string|max:100',
+            'langue' => 'nullable|string|max:50',
+            'ton' => 'nullable|string|max:100',
+            'statut' => 'nullable|in:active,inactive',
         ]);
 
         $agentAi = AgentAi::create($validated);
@@ -40,12 +44,15 @@ class AgentAiController extends Controller
         return view('agent_ais.edit', compact('agentAi'));
     }
 
-    
     public function update(Request $request, AgentAi $agentAi)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'cabinet_id' => 'required|integer|exists:cabinet,id',
+            'nom' => 'required|string|max:100',
+            'voix' => 'nullable|string|max:100',
+            'langue' => 'nullable|string|max:50',
+            'ton' => 'nullable|string|max:100',
+            'statut' => 'nullable|in:active,inactive',
         ]);
 
         $agentAi->update($validated);

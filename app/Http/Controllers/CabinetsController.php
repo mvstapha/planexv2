@@ -21,8 +21,10 @@ class CabinetsController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'location' => 'nullable|string|max:255',
+            'nom' => 'required|string|max:150',
+            'adresse' => 'nullable|string|max:255',
+            'telephone' => 'nullable|string|max:20',
+            'specialite' => 'nullable|string|max:100',
         ]);
 
         $cabinet = Cabinet::create($validated);
@@ -43,8 +45,10 @@ class CabinetsController extends Controller
     public function update(Request $request, Cabinet $cabinet)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'location' => 'nullable|string|max:255',
+            'nom' => 'required|string|max:150',
+            'adresse' => 'nullable|string|max:255',
+            'telephone' => 'nullable|string|max:20',
+            'specialite' => 'nullable|string|max:100',
         ]);
 
         $cabinet->update($validated);
