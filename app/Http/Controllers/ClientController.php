@@ -2,62 +2,104 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cabinet;
 use App\Models\Client;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ClientController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $clients = Client::all();
+        $clients = $this->clientsFor($request)->with('cabinet')->latest()->get();
+
         return view('clients.index', compact('clients'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        return view('clients.create');
-    }
+        $cabinets = $this->isAdmin($request) ? Cabinet::orderBy('nom')->get() : collect();
 
+        return view('clients.create', compact('cabinets'));
+    }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:clients',
-            'phone' => 'nullable|string|max:20',
+            'nom' => ['required', 'string', 'max:150'],
+            'telephone' => ['nullable', 'string', 'max:20'],
+            'date_naissance' => ['nullable', 'date', 'before_or_equal:today'],
+            'cabinet_id' => $this->isAdmin($request)
+                ? ['required', 'integer', Rule::exists('cabinet', 'id')]
+                : ['prohibited'],
         ]);
 
-        $client = Client::create($validated);
+        $validated['cabinet_id'] = $this->isAdmin($request)
+            ? $validated['cabinet_id']
+            : $request->user()->cabinet_id;
+
+        Client::create($validated);
 
         return redirect()->route('clients.index')->with('success', 'Client created successfully.');
     }
 
-    public function show(Client $client)
+    public function show(Request $request, Client $client)
     {
+        $client = $this->clientsFor($request)->with('cabinet')->findOrFail($client->id);
+
         return view('clients.show', compact('client'));
     }
 
-    public function edit(Client $client)
+    public function edit(Request $request, Client $client)
     {
-        return view('clients.edit', compact('client'));
+        $client = $this->clientsFor($request)->findOrFail($client->id);
+        $cabinets = $this->isAdmin($request) ? Cabinet::orderBy('nom')->get() : collect();
+
+        return view('clients.edit', compact('client', 'cabinets'));
     }
 
     public function update(Request $request, Client $client)
     {
+        $client = $this->clientsFor($request)->findOrFail($client->id);
+
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:clients,email,' . $client->id,
-            'phone' => 'nullable|string|max:20',
+            'nom' => ['required', 'string', 'max:150'],
+            'telephone' => ['nullable', 'string', 'max:20'],
+            'date_naissance' => ['nullable', 'date', 'before_or_equal:today'],
+            'cabinet_id' => $this->isAdmin($request)
+                ? ['required', 'integer', Rule::exists('cabinet', 'id')]
+                : ['prohibited'],
         ]);
+
+        $validated['cabinet_id'] = $this->isAdmin($request)
+            ? $validated['cabinet_id']
+            : $request->user()->cabinet_id;
 
         $client->update($validated);
 
         return redirect()->route('clients.index')->with('success', 'Client updated successfully.');
     }
 
-    public function destroy(Client $client)
+    public function destroy(Request $request, Client $client)
     {
-        $client->delete();
+        $this->clientsFor($request)->findOrFail($client->id)->delete();
+
         return redirect()->route('clients.index')->with('success', 'Client deleted successfully.');
+    }
+
+    private function clientsFor(Request $request)
+    {
+        $query = Client::query();
+
+        if (! $this->isAdmin($request)) {
+            $query->where('cabinet_id', $request->user()->cabinet_id);
+        }
+
+        return $query;
+    }
+
+    private function isAdmin(Request $request): bool
+    {
+        return strtolower((string) $request->user()?->typeUser?->nom) === 'admin';
     }
 }
