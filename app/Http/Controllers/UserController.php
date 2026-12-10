@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cabinet;
+use App\Models\TypeUser;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -15,7 +17,10 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('users.create');
+        $cabinets = Cabinet::orderBy('nom')->get();
+        $typeUsers = TypeUser::orderBy('nom')->get();
+
+        return view('users.create', compact('cabinets', 'typeUsers'));
     }
 
     public function store(Request $request)
@@ -40,7 +45,10 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        return view('users.edit', compact('user'));
+        $cabinets = Cabinet::orderBy('nom')->get();
+        $typeUsers = TypeUser::orderBy('nom')->get();
+
+        return view('users.edit', compact('user', 'cabinets', 'typeUsers'));
     }
 
     public function update(Request $request, User $user)

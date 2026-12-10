@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AgentAi;
+use App\Models\Cabinet;
 use Illuminate\Http\Request;
 
 class AgentAiController extends Controller
@@ -15,7 +16,9 @@ class AgentAiController extends Controller
 
     public function create()
     {
-        return view('agent_ais.create');
+        $cabinets = Cabinet::orderBy('nom')->get();
+
+        return view('agent_ais.create', compact('cabinets'));
     }
 
     public function store(Request $request)
@@ -41,7 +44,9 @@ class AgentAiController extends Controller
 
     public function edit(AgentAi $agentAi)
     {
-        return view('agent_ais.edit', compact('agentAi'));
+        $cabinets = Cabinet::orderBy('nom')->get();
+
+        return view('agent_ais.edit', compact('agentAi', 'cabinets'));
     }
 
     public function update(Request $request, AgentAi $agentAi)

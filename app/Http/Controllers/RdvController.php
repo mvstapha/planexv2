@@ -57,7 +57,7 @@ class RdvController extends Controller
     }
 
 
-    public function edit(Rdv $rdv)
+    public function edit(Request $request, Rdv $rdv)
     {
         $rdv = $this->rdvsFor($request)->findOrFail($rdv->id);
         [$cabinetId, $cabinets] = $this->cabinetContext($request, $rdv->cabinet_id);
