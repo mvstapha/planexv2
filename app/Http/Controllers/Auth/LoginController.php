@@ -24,7 +24,7 @@ class LoginController extends Controller
 
         if (! Auth::attempt($credentials)) {
             return back()
-                ->withErrors(['email' => 'The email or password is incorrect.'])
+                ->withErrors(['email' => 'Adresse e-mail ou mot de passe incorrect.'])
                 ->onlyInput('email');
         }
 
@@ -46,7 +46,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home')->with('success', 'You have been signed out.');
+        return redirect()->route('home')->with('success', 'Vous êtes déconnecté.');
     }
 
     private function logoutUnsupportedRole(Request $request): RedirectResponse
@@ -56,7 +56,7 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')->withErrors([
-            'email' => 'This account does not have an application role.',
+            'email' => 'Ce compte n’a pas de rôle autorisé dans l’application.',
         ]);
     }
 }

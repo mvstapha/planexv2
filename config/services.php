@@ -2,6 +2,10 @@
 
 return [
 
+    'contact' => [
+        'email' => env('CONTACT_EMAIL'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

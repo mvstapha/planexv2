@@ -184,11 +184,65 @@
         .preview-row time { color: #e3c77e; font: 15px Georgia, serif; }
         .preview-row span { color: #f5f0e6; }
         .preview-footnote { margin: 18px 0 0; color: #c5d2c8; font-size: 12px; }
+        .public-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr); gap: 20px; align-items: stretch; }
+        .hero-copy { padding: clamp(26px, 5vw, 58px); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+        .hero-copy h1 { max-width: 720px; margin: 14px 0 17px; font-size: clamp(42px, 6vw, 74px); }
+        .hero-copy > p:not(.eyebrow) { max-width: 570px; margin-bottom: 24px; color: var(--muted); font-size: 17px; }
+        .hero-stamp { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+        .hero-stamp::before { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); content: ""; }
+        .week-card { padding: 25px; border-radius: 24px; color: #f7f2e8; background: var(--green); display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+        .week-card-head { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
+        .week-card-head span { color: #d6c18b; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+        .week-card-head strong { color: #f7f2e8; font: 20px Georgia, serif; }
+        .week-days { margin-top: 26px; display: grid; gap: 10px; }
+        .week-day { min-height: 54px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.18); border-radius: 11px; display: grid; grid-template-columns: 46px minmax(0,1fr) auto; align-items: center; gap: 10px; }
+        .week-day time { color: #e3c77e; font: 14px Georgia, serif; }
+        .week-day span { color: #f5f0e6; font-size: 13px; }
+        .week-day b { width: 9px; height: 9px; border-radius: 50%; background: #d6a88e; }
+        .week-day:nth-child(2) b { background: #d6c18b; }
+        .week-day:nth-child(3) b { background: #9dc2a9; }
+        .week-day:nth-child(4) b { background: #d6a88e; }
+        .week-caption { margin: 17px 0 0; color: #c5d2c8; font-size: 12px; }
+        .section-heading { margin: 36px 0 16px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+        .section-heading p { max-width: 520px; margin: 0; color: var(--muted); font-size: 13px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+        .feature-card { min-height: 180px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,253,248,.85); }
+        .feature-number { color: var(--terracotta); font: 17px Georgia, serif; }
+        .feature-card h3 { margin: 22px 0 7px; font: 21px Georgia, serif; }
+        .feature-card p { margin: 0; color: var(--muted); font-size: 13px; }
+        .story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .72fr); gap: 16px; align-items: stretch; }
+        .story-panel { padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+        .story-panel > p { color: var(--muted); }
+        .principle-list { margin: 0; padding: 0; list-style: none; }
+        .principle-list li { padding: 13px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
+        .principle-list li:last-child { border-bottom: 0; }
+        .principle-list b { color: var(--terracotta); font: 15px Georgia, serif; }
+        .principle-list span { color: var(--ink); font-size: 14px; font-weight: 650; }
+        .price-card { max-width: 820px; margin: 0 auto; padding: clamp(24px, 5vw, 46px); border: 1px solid #cfc6b5; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+        .price-top { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+        .price-label { padding: 6px 10px; border-radius: 999px; color: var(--green); background: var(--green-soft); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .price-amount { margin: 22px 0; color: var(--ink); font: 42px Georgia, serif; }
+        .price-amount small { color: var(--muted); font: 14px "Segoe UI", sans-serif; }
+        .price-features { margin: 24px 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 20px; }
+        .price-features li { color: var(--text); font-size: 14px; }
+        .price-features li::before { margin-right: 9px; color: var(--terracotta); content: "↗"; }
+        .contact-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.7fr); gap: 18px; align-items: start; }
+        .contact-aside { padding: 24px; border-radius: 17px; color: #f7f2e8; background: var(--green); }
+        .contact-aside h2 { color: #f7f2e8; }
+        .contact-aside p { color: #d1ddd3; }
+        .login-wrap { width: min(100%, 540px); margin: 4vh auto; }
+        .login-card { padding: clamp(23px, 5vw, 40px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+        .login-card .form-grid { grid-template-columns: 1fr; }
+        .topbar-actions { display: flex; align-items: center; gap: 13px; }
+        .text-link { color: var(--green); font-size: 13px; font-weight: 750; text-decoration: underline; text-decoration-color: #b9c9bc; text-underline-offset: 4px; }
         footer { padding: 0 clamp(18px, 4vw, 52px) 26px; color: #78837b; font-size: 12px; }
         @media (max-width: 900px) {
             .app-shell { grid-template-columns: 220px minmax(0,1fr); }
             .sidebar { padding-inline: 13px; }
             .welcome-grid { grid-template-columns: 1fr; }
+            .public-hero { grid-template-columns: 1fr; }
+            .week-card { min-height: 330px; }
+            .contact-grid, .story-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 700px) {
             .app-shell { display: block; }
@@ -208,6 +262,11 @@
             .agenda-entry-actions { grid-column: 3; }
             .cabinet-picker form { grid-template-columns: 1fr; }
             .agenda-overview { align-items: start; flex-direction: column; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .feature-card { min-height: 0; }
+            .price-features { grid-template-columns: 1fr; }
+            .price-top { flex-direction: column; }
+            .topbar-actions { gap: 8px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -234,6 +293,20 @@
                         <a class="nav-link {{ request()->routeIs('type_users.*') ? 'is-active' : '' }}" href="{{ route('type_users.index') }}"><span class="nav-index">06</span>Rôles</a>
                     @endif
                 </nav>
+                <p class="nav-caption">PLANEX</p>
+                <nav class="side-nav" aria-label="Pages publiques">
+                    <a class="nav-link {{ request()->routeIs('about') ? 'is-active' : '' }}" href="{{ route('about') }}"><span class="nav-index">↗</span>À propos</a>
+                    <a class="nav-link {{ request()->routeIs('pricing') ? 'is-active' : '' }}" href="{{ route('pricing') }}"><span class="nav-index">↗</span>Tarifs</a>
+                    <a class="nav-link {{ request()->routeIs('contact') ? 'is-active' : '' }}" href="{{ route('contact') }}"><span class="nav-index">↗</span>Contact</a>
+                </nav>
+            @else
+                <p class="nav-caption">DÉCOUVRIR PLANEX</p>
+                <nav class="side-nav" aria-label="Navigation principale">
+                    <a class="nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}"><span class="nav-index">01</span>Accueil</a>
+                    <a class="nav-link {{ request()->routeIs('about') ? 'is-active' : '' }}" href="{{ route('about') }}"><span class="nav-index">02</span>À propos</a>
+                    <a class="nav-link {{ request()->routeIs('pricing') ? 'is-active' : '' }}" href="{{ route('pricing') }}"><span class="nav-index">03</span>Tarifs</a>
+                    <a class="nav-link {{ request()->routeIs('contact') ? 'is-active' : '' }}" href="{{ route('contact') }}"><span class="nav-index">04</span>Contact</a>
+                </nav>
             @endauth
             <div class="sidebar-note"><strong>Le fil de la journée</strong><span>Un planning lisible, des rendez-vous bien suivis.</span></div>
         </aside>
@@ -241,16 +314,18 @@
             <header class="topbar">
                 <span class="topbar-kicker">Organisation · rendez-vous · équipe</span>
                 @auth
-                    <div class="user-chip">
-                        <span class="user-initial" aria-hidden="true">{{ mb_substr($currentUser->nom ?? 'P', 0, 1) }}</span>
-                        <span><span class="user-name">{{ $currentUser->nom ?? 'Membre' }}</span><span class="user-role">{{ $currentUser->typeUser?->nom ?? 'Équipe' }}</span></span>
+                    <div class="topbar-actions">
+                        <div class="user-chip">
+                            <span class="user-initial" aria-hidden="true">{{ mb_substr($currentUser->nom ?? 'P', 0, 1) }}</span>
+                            <span><span class="user-name">{{ $currentUser->nom ?? 'Membre' }}</span><span class="user-role">{{ $currentUser->typeUser?->nom ?? 'Équipe' }}</span></span>
+                        </div>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="button button-secondary button-small" type="submit">Déconnexion</button>
+                        </form>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="button button-secondary button-small" type="submit">Se déconnecter</button>
-                    </form>
                 @else
-                    <a class="button button-primary button-small" href="{{ route('login') }}">Se connecter</a>
+                    <a class="button button-primary button-small" href="{{ route('login') }}">Connexion équipe</a>
                 @endauth
             </header>
             <main id="main-content">
@@ -259,7 +334,7 @@
                 @endif
                 @if ($errors->any())
                     <div class="alert alert-errors" role="alert" tabindex="-1">
-                        <strong>Vérifiez les champs indiqués.</strong>
+                        <strong>{{ $errors->has('contact') ? 'Envoi indisponible.' : 'Vérifiez les champs indiqués.' }}</strong>
                         <ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                     </div>
                 @endif
