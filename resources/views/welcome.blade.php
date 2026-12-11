@@ -12,6 +12,7 @@
                 <div class="button-row"><a class="button button-primary" href="{{ route('rdvs.index') }}">Ouvrir l’agenda</a><a class="button button-secondary" href="{{ route('clients.index') }}">Voir les clients</a></div>
             @else
                 <p class="inline-note">L’accès aux dossiers et au planning est réservé aux membres connectés de l’équipe.</p>
+                <div class="button-row"><a class="button button-primary" href="{{ route('login') }}">Se connecter</a></div>
             @endauth
         </section>
         <aside class="welcome-preview" aria-label="Exemple d’agenda">

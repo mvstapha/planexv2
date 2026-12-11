@@ -245,6 +245,12 @@
                         <span class="user-initial" aria-hidden="true">{{ mb_substr($currentUser->nom ?? 'P', 0, 1) }}</span>
                         <span><span class="user-name">{{ $currentUser->nom ?? 'Membre' }}</span><span class="user-role">{{ $currentUser->typeUser?->nom ?? 'Équipe' }}</span></span>
                     </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="button button-secondary button-small" type="submit">Se déconnecter</button>
+                    </form>
+                @else
+                    <a class="button button-primary button-small" href="{{ route('login') }}">Se connecter</a>
                 @endauth
             </header>
             <main id="main-content">
